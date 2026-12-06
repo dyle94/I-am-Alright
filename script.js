@@ -3,7 +3,6 @@ const INTERVAL_MS = 1000;
 const sources = [1, 2, 3].map(n => `url("./assets/${n}.png")`);
 const wall = document.querySelector('#wall');
 const reveal = document.querySelector('#reveal');
-const pauseButton = document.querySelector('#pause');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reducedMotion.matches;
 let cells = [];
@@ -86,11 +85,7 @@ function advance() {
 function schedule() {
   clearInterval(timer);
   if (!paused && !document.hidden) timer = setInterval(advance, INTERVAL_MS);
-  pauseButton.textContent = paused ? '▶' : 'Ⅱ';
-  pauseButton.setAttribute('aria-label', paused ? '이미지 전환 재생' : '이미지 전환 일시정지');
-  pauseButton.setAttribute('aria-pressed', String(paused));
 }
-pauseButton.addEventListener('click', () => { paused = !paused; schedule(); });
 document.addEventListener('visibilitychange', schedule);
 reducedMotion.addEventListener('change', event => { paused = event.matches; schedule(); });
 

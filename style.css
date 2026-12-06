@@ -9,14 +9,15 @@ body { margin: 0; width: 100%; }
 #wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); align-content: start; gap: 2px; padding: 2px; background: #FFFB71; }
 .tile { display: block; appearance: none; border: 0; padding: 0; margin: 0; border-radius: 0; cursor: pointer; background-color: transparent; width: 100%; aspect-ratio: 4 / 5; background-position: center; background-size: cover; }
 /* Fade the moving pattern into the story background without blocking taps. */
-#pattern::after { content: ""; position: absolute; inset: 0 0 auto; height: clamp(100px, 20svh, 200px); z-index: 1; pointer-events: none; background: linear-gradient(to top, #FFFB7100 0%, #FFFB71 100%); }
+#pattern::after { content: ""; position: absolute; inset: 0 0 auto; height: clamp(50px, 10svh, 100px); z-index: 1; pointer-events: none; background: linear-gradient(to top, #FFFB7100 0%, #FFFB71 100%); }
 #reveal { position: absolute; z-index: 2; overflow: hidden; background: #FFFB71; pointer-events: none; }
 /* The supplied PNG has a 37px transparent border around 1080×1350 artwork. */
 #reveal img { position: absolute; display: block; max-width: none; width: calc(100% * 1154 / 1080); height: calc(100% * 1424 / 1350); left: calc(-100% * 37 / 1080); top: calc(-100% * 37 / 1350); }
 #reveal[hidden] { display: none; }
 .listen-dock { position: fixed; z-index: 3; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(70vw, 420px); }
 .listen { width: 100%; min-height: 58px; padding: 16px 28px; border: 1px solid #ffffffb3; border-radius: 18px; background: #ffffff80; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 6px 30px #67201214, inset 0 1px 0 #ffffffb3; color: #672012; -webkit-text-fill-color: #672012; opacity: 1; font: 600 18px/1.2 Arial, sans-serif; }
-#pause { position: fixed; z-index: 3; bottom: max(24px, env(safe-area-inset-bottom)); right: 8px; width: 40px; height: 40px; border: 1px solid #ffffff80; border-radius: 50%; background: #ffffff80; color: #672012; font: 18px system-ui, sans-serif; cursor: pointer; }
-#pause:focus-visible { outline: 3px solid #672012; outline-offset: 3px; }
 .tile:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-@media (min-width: 768px) { :root { --columns: 36; } #pause { right: 20px; } }
+@media (min-width: 768px) { :root { --columns: 36; } }
+
+.black-transition { height: clamp(180px, 35svh, 380px); background: linear-gradient(to bottom, #000 0%, #000 12%, #FFFB71 100%); }
+.persona { margin: 0; padding: 0 24px; text-align: center; font: 500 clamp(18px, 2.6vw, 32px)/1.4 Arial, sans-serif; color: #672012; }
