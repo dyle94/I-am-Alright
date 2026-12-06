@@ -2,15 +2,25 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFB71">
-  <meta name="description" content="I am Alright — digital single visual teaser.">
+  <meta name="description" content="I am Alright — Dyle's digital single visual teaser.">
   <title>I am Alright</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./script.js?v=2" defer></script>
 </head>
 <body>
-  <main id="wall" aria-label="클릭하면 특별 이미지가 나타나는 싱글 아트워크 패턴"></main>
+  <main>
+    <section class="story" aria-label="Dyle the Weirdo">
+      <img class="logo" src="./assets/dyle-logo.png" alt="DYLE The WEIRDO" width="1000" height="254">
+      <img class="btw" src="./assets/BTW.png" alt="BTW, Who the hell came up with ‘Mi Casa Es Su Casa’ Anyway?" width="1299" height="1518">
+    </section>
+    <section id="pattern" aria-label="클릭하면 특별 이미지가 나타나는 싱글 아트워크 패턴">
+      <div id="wall"></div>
+      <img id="reveal" src="./assets/Click.png" alt="" hidden>
+    </section>
+  </main>
+  <div class="listen-dock"><button class="listen" type="button" disabled aria-label="Go to Listen — 발매 후 링크가 연결됩니다">Go to Listen</button></div>
   <button id="pause" type="button" aria-label="이미지 전환 일시정지" aria-pressed="false">Ⅱ</button>
   <noscript><style>#wall{background-image:url('./assets/1.png');background-size:calc(100% / var(--columns)) auto}</style></noscript>
 </body>
