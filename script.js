@@ -29,11 +29,15 @@ function selectCell(index) {
   for (let y = row; y < row + 3; y++) {
     for (let x = column; x < column + 3; x++) covered.add(y * columns + x);
   }
+  // Match the actual rendered tile edges, including both internal grid gaps.
+  const first = cells[row * columns + column].node.getBoundingClientRect();
+  const last = cells[(row + 2) * columns + column + 2].node.getBoundingClientRect();
+  const origin = wall.getBoundingClientRect();
   Object.assign(reveal.style, {
-    left: `${padding + column * (tileWidth + gap)}px`,
-    top: `${padding + row * (tileHeight + gap)}px`,
-    width: `${tileWidth * 3 + gap * 2}px`,
-    height: `${tileHeight * 3 + gap * 2}px`
+    left: `${first.left - origin.left}px`,
+    top: `${first.top - origin.top}px`,
+    width: `${last.right - first.left}px`,
+    height: `${last.bottom - first.top}px`
   });
   reveal.hidden = false;
 }

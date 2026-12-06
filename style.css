@@ -8,7 +8,11 @@ body { margin: 0; width: 100%; }
 #pattern { position: relative; height: calc(100svh - var(--peek)); overflow: hidden; }
 #wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); align-content: start; gap: 2px; padding: 2px; background: #FFFB71; }
 .tile { display: block; appearance: none; border: 0; padding: 0; margin: 0; border-radius: 0; cursor: pointer; background-color: transparent; width: 100%; aspect-ratio: 4 / 5; background-position: center; background-size: cover; }
-#reveal { position: absolute; z-index: 1; background: #FFFB71; object-fit: fill; pointer-events: none; }
+/* Fade the moving pattern into the story background without blocking taps. */
+#pattern::after { content: ""; position: absolute; inset: 0 0 auto; height: clamp(100px, 20svh, 200px); z-index: 1; pointer-events: none; background: linear-gradient(to top, #FFFB7100 0%, #FFFB71 100%); }
+#reveal { position: absolute; z-index: 2; overflow: hidden; background: #FFFB71; pointer-events: none; }
+/* The supplied PNG has a 37px transparent border around 1080×1350 artwork. */
+#reveal img { position: absolute; display: block; max-width: none; width: calc(100% * 1154 / 1080); height: calc(100% * 1424 / 1350); left: calc(-100% * 37 / 1080); top: calc(-100% * 37 / 1350); }
 #reveal[hidden] { display: none; }
 .listen-dock { position: fixed; z-index: 3; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(70vw, 420px); }
 .listen { width: 100%; min-height: 58px; padding: 16px 28px; border: 1px solid #ffffffb3; border-radius: 18px; background: #ffffff80; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 6px 30px #67201214, inset 0 1px 0 #ffffffb3; color: #672012; -webkit-text-fill-color: #672012; opacity: 1; font: 600 18px/1.2 Arial, sans-serif; }
